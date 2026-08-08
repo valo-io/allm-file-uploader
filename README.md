@@ -20,16 +20,24 @@ Edit `config.json`:
 - `timeoutMs` - per-request timeout
 - `maxRetries` - retry attempts per file on failure
 - `retryDelayMs` - base delay between retries
+- `disableCustomFolder` - if true, files remain in AnythingLLM's "custom-documents" folder. if false, the given folder's base name is used as the AnythingLLM document folder.
 - `markDoneFiles` - if true, renames each uploaded file to `name.ext.done` so reruns skip it
 - `doneSuffix` - suffix used for the above
+
+> NOTICE: There's an issue in AnythingLLM's "moveProcessedDocsToFolder" function, therefore you should keep disableCustomFolder set to "true" and manually organize the files using AnythingLLM's GUI.
 
 ## Run
 
 ```
 node index.js "C:\path\to\folder"
 ```
+or
 
-The folder's base name is used as both the AnythingLLM document folder and workspace name.
+```
+node index.js "C:\path\to\folder" "target_workspace_name"
+```
+
+> NOTICE: At the moment, the variation with "target_workspace_name" is bugged (API Call for moving files to the workspace times out). In the meantime, avoid using it.
 
 ## Legal
 

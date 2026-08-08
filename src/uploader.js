@@ -5,7 +5,7 @@ import pRetry from 'p-retry';
 import { scanDirectory } from './scanner.js';
 import { AnythingLLMClient, describeError } from './client.js';
 
-export async function run(targetDir, config) {
+export async function run(targetDir, targetWorkspace, config) {
   const client = new AnythingLLMClient(config);
   await client.testConnection();
 
@@ -16,14 +16,20 @@ export async function run(targetDir, config) {
     return;
   }
 
-  const folderName = path.basename(targetDir);
-  await client.createFolder(folderName);
-
   const limiter = new Bottleneck({ minTime: 1000 / config.requestsPerSecond });
   const uploadedLocations = [];
+  let folderName = null;
   let failedCount = 0;
 
-  console.log(`uploading ${files.length} files to folder "${folderName}"`);
+  if (config.disableCustomFolder)
+  {
+    console.log(`uploading ${files.length} files to folder "custom-documents"`);
+  } else {
+    console.warn(`There's an issue in AnythingLLM's "moveProcessedDocsToFolder" function, therefore you should keep disableCustomFolder set to "true" and manually organize the files using AnythingLLM's GUI.`)
+    folderName = path.basename(targetDir);
+    await client.createFolder(folderName);
+    console.log(`uploading ${files.length} files to folder "${folderName}"`);
+  }
 
   const jobs = files.map((file, i) =>
     limiter.schedule(() => uploadOne(client, file, folderName, config, i + 1, files.length))
@@ -43,10 +49,14 @@ export async function run(targetDir, config) {
 
   if (uploadedLocations.length === 0) return;
 
-  console.log(`adding documents to workspace "${folderName}"`);
-  const workspace = await client.getOrCreateWorkspace(folderName);
-  await client.addToWorkspace(workspace.slug, uploadedLocations);
-  console.log('workspace embeddings updated');
+  if (targetWorkspace){
+    console.log(`finding requested workspace "${targetWorkspace}"`);
+    let workspace, existed;
+    [workspace, existed] = await client.getOrCreateWorkspace(targetWorkspace);
+    console.log(`adding documents to ${existed?"existing":"newly created"} workspace "${targetWorkspace}"`);
+    await client.addToWorkspace(workspace.slug, uploadedLocations);
+    console.log('workspace embeddings updated');
+  }
 }
 
 async function uploadOne(client, file, folderName, config, index, total) {
@@ -56,7 +66,10 @@ async function uploadOne(client, file, folderName, config, index, total) {
 
       let response;
       try {
-        response = await client.uploadToFolder(file.path, file.name, folderName);
+        if (folderName)
+          response = await client.uploadToFolder(file.path, file.name, folderName);
+        else
+          response = await client.upload(file.path, file.name);
       } catch (err) {
         throw new Error(describeError(err));
       }

@@ -7,6 +7,7 @@
   "timeoutMs": 30000,
   "maxRetries": 3,
   "retryDelayMs": 2000,
+  "disableCustomFolder": true,
   "markDoneFiles": true,
   "doneSuffix": ".done"
 }

@@ -23,6 +23,23 @@ export class AnythingLLMClient {
     }
   }
 
+  async upload(filePath, fileName) {
+    const form = new FormData();
+    form.append('file', fs.createReadStream(filePath), fileName);
+
+    const { data } = await this.http.post(
+      `/api/v1/document/upload`,
+      form,
+      {
+        headers: form.getHeaders(),
+        maxBodyLength: Infinity,
+        maxContentLength: Infinity
+      }
+    );
+
+    return data;
+  }
+
   async uploadToFolder(filePath, fileName, folderName) {
     const form = new FormData();
     form.append('file', fs.createReadStream(filePath), fileName);
@@ -46,10 +63,10 @@ export class AnythingLLMClient {
       (workspace) => workspace.name.toLowerCase() === name.toLowerCase()
     );
 
-    if (existing) return existing;
+    if (existing) return [existing, true];
 
     const { data: created } = await this.http.post('/api/v1/workspace/new', { name });
-    return created.workspace;
+    return [created.workspace, false];
   }
 
   async addToWorkspace(slug, locations) {

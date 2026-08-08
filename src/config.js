@@ -11,6 +11,7 @@ const defaults = {
   timeoutMs: 30000,
   maxRetries: 3,
   retryDelayMs: 2000,
+  disableCustomFolder: false,
   markDoneFiles: true,
   doneSuffix: '.done'
 };
