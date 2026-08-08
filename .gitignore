@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Local config with real API keys
+config.json
+!config.example.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Runtime data
+pids/
+*.pid
+*.seed
+
+# Uploaded/processed file markers (renamed files from markDoneFiles)
+*.done
+
+# Build output (in case you add one later)
+dist/
+build/
+
+# npm/yarn cache
+.npm/
+.yarn/
