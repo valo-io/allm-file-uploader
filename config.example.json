@@ -5,7 +5,7 @@
   "maxFileSizeMB": 50,
   "requestsPerSecond": 10,
   "timeoutMs": 30000,
-  "maxRetries": 3,
+  "maxRetries": 0,
   "retryDelayMs": 2000,
   "disableCustomFolder": true,
   "markDoneFiles": true,
