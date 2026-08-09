@@ -3,7 +3,7 @@
   "apiKey": "YOUR-API-KEY-HERE",
   "extensions": [".md"],
   "maxFileSizeMB": 50,
-  "requestsPerSecond": 2,
+  "requestsPerSecond": 10,
   "timeoutMs": 30000,
   "maxRetries": 3,
   "retryDelayMs": 2000,
