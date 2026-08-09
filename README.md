@@ -37,7 +37,7 @@ or
 node index.js "C:\path\to\folder" "target_workspace_name"
 ```
 
-> NOTICE: At the moment, the variation with "target_workspace_name" is bugged (API Call for moving files to the workspace times out). In the meantime, avoid using it.
+> NOTICE: At the moment, the variation with "target_workspace_name" is bugged (API Call for moving files to the workspace times out in certain conditions). In the meantime, avoid using it until I fix it/find a fix for it.
 
 ## Legal
 
