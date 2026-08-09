@@ -24,7 +24,7 @@ Edit `config.json`:
 - `markDoneFiles` - if true, renames each uploaded file to `name.ext.done` so reruns skip it
 - `doneSuffix` - suffix used for the above
 
-> NOTICE: There's an issue in AnythingLLM's "moveProcessedDocsToFolder" function, therefore you should keep disableCustomFolder set to "true" and manually organize the files using AnythingLLM's GUI.
+> NOTICE: [I think] There's an issue in AnythingLLM's "moveProcessedDocsToFolder" function, therefore you should keep disableCustomFolder set to "true" and manually organize the files using AnythingLLM's GUI.
 
 ## Run
 
